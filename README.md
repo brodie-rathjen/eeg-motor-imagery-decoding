@@ -24,20 +24,29 @@ Can a simple decoder tell whether someone is *imagining* moving their left or ri
 ![Accuracy for all 20 subjects](all_subjects.png) 
 I ran the same decoder (CSP + LDA, 7-30 Hz, 0.5-2.5s, 4 filters) on subjects 1-20 without changing any settings. The average accuracy was 58.7%, compared with 50% chance. Only 2 of 20 subjects decoded above 70%, while 12 scored under 60%, near chance, which means performance depends heavily on the person, and this simple decoder only works well for a few people.
 
+Subject 1's tuned recipe averaged 56.4% across 20 subjects vs 58.7% for the default (paired t-test, t(19) = -1.11, p = 0.28): tuning on one person gave no reliable improvement across people.
+
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
 - **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.
 - **Frequency choice matters:** a broad 1–40 Hz band fell to chance (50%) because slow waves and eye blinks swamp the mu signal.
+- **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
 
 ## Next steps
-- Ran subject 1's tuned recipe on all 20 subjects and compare it with the default.
+- Plot CSP scalp patterns for the best and worst subjects. 
 - Benchmark on BCI Competition IV dataset 2a.
 
 ## Code
-[`eeg_motor_imagery_day1.ipynb`](eeg_motor_imagery_day1.ipynb): every step with its outputs. To run it yourself, download the `.edf` files from PhysioNet and change the file path in the first code cell. Requires `mne`, `scikit-learn`, `scipy` and `matplotlib`.
+- [`eeg_motor_imagery_day1.ipynb`](eeg_motor_imagery_day1.ipynb): subjects 1 and 2, tuning experiments, with all outputs (written with Claude).
+- [`eeg_20_subjects.py`](eeg_20_subjects.py): 20-subject analysis, tuned-recipe test and paired t-test (written by me).
+
+To run them yourself, download the `.edf` files from PhysioNet. For the notebook, change the file path in the first code cell; for the script, put the files in a folder called `eegmmidb` next to it. Requires `mne`, `scikit-learn`, `scipy` and `matplotlib`.
 
 ## How this was made
 I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote
 the code for the first notebook (subjects 1 and 2); I chose the experiments,
 made predictions before each tuning round, and interpreted the results.
-I wrote the 20-subject analysis and its chart myself, including the decoder function, the loop over subjects and the chart: see 'eeg_20_subjects.py'. By the time this repository is complete, all of the code will be written by me. 
+I wrote the 20-subject analysis myself, including the decoder function, the loop
+over subjects, the chart, the tuned-recipe test and the paired t-test:
+see `eeg_20_subjects.py`.
+'eeg_20_subjects.py'. By the time this repository is complete, all of the code will be written by me. 

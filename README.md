@@ -22,7 +22,7 @@ Can a simple decoder tell whether someone is *imagining* moving their left or ri
 
 ## Results across 20 subjects
 ![Accuracy for all 20 subjects](all_subjects.png) 
-I ran the same decoder (CSP + LDA, 7-30 Hz, 0.5-2.5s, 4 filters) on subjects 1-20 without changing any settings. The average accuracy was 58.6%, compared with 50% chance. Only 2 of 20 subjects decoded above 70%, while 12 scored under 60%, near chance, which means performance depends heavily on the person, and this simple decoder only works well for a few people.
+I ran the same decoder (CSP + LDA, 7-30 Hz, 0.5-2.5s, 4 filters) on subjects 1-20 without changing any settings. The average accuracy was 58.7%, compared with 50% chance. Only 2 of 20 subjects decoded above 70%, while 12 scored under 60%, near chance, which means performance depends heavily on the person, and this simple decoder only works well for a few people.
 
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
@@ -40,5 +40,4 @@ I ran the same decoder (CSP + LDA, 7-30 Hz, 0.5-2.5s, 4 filters) on subjects 1-2
 I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote
 the code for the first notebook (subjects 1 and 2); I chose the experiments,
 made predictions before each tuning round, and interpreted the results.
-I wrote the 20-subject analysis and its chart myself. By the time this
-repository is complete, all of the code in it will be written by me.
+I wrote the 20-subject analysis and its chart myself, including the decoder function, the loop over subjects and the chart: see 'eeg_20_subjects.py'. By the time this repository is complete, all of the code will be written by me. 

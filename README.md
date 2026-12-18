@@ -5,7 +5,7 @@ Can a simple decoder tell whether someone is *imagining* moving their left or ri
 ![Mu-band ERD at C3 and C4 for left vs right fist imagery](mu_erd_c3_c4-v1.png)
 
 ## Data
-[PhysioNet EEG Motor Movement/Imagery dataset](https://physionet.org/content/eegmmidb/1.0.0/) (public): 64 channels, 160 Hz. Runs 4, 8 and 12, in which subjects imagine opening and closing the left or right fist. Subjects 1 and 2 so far, 45 trials each (23 left, 22 right).
+[PhysioNet EEG Motor Movement/Imagery dataset](https://physionet.org/content/eegmmidb/1.0.0/) (public): 64 channels, 160 Hz. Runs 4, 8 and 12, in which subjects imagine opening and closing the left or right fist. Subjects 1-20, 45 trials each.
 
 ## Method
 - **Signal:** imagined movement weakens the 8–12 Hz mu rhythm over the opposite motor cortex (event-related desynchronization, ERD), so left-hand imagery shows up at electrode C4 and right-hand imagery at C3.

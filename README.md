@@ -27,6 +27,12 @@ I ran the same decoder (CSP + LDA, 7-30 Hz, 0.5-2.5s, 4 filters) on subjects 1-2
 
 Subject 1's tuned recipe averaged 56.4% across 20 subjects vs 58.7% for the default (paired t-test, t(19) = -1.11, p = 0.28): tuning on one person gave no reliable improvement across people.
 
+## Where the decoder looks
+![Subject 7 CSP patterns](csp_patterns_S007.png)
+![Subject 6 CSP patterns](csp_patterns_S006.png)
+
+For Subject 7, the decoder successfully focused on the motor cortex (C3 and C4), allowing it to capture genuine motor imagery signals reflected by a drop in the mu rhythm. In contrast, the strongest patterns for Subject 6 appeared along the front edge and sides of the scalp—regions heavily affected by eye movements and muscle activity. As a result, the decoder latched onto physiological noise instead of brain signals and performed no better than chance. This comparison is only two subjects, but it suggests one reason the decoder fails for many people---when the motor imagery signal is weak, CSP picks up whatever varies most, often eye and muscle noise. Checking the maps for all 20 subjects would test this.
+
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
 - **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.

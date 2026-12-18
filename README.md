@@ -2,7 +2,7 @@
 
 Can a simple decoder tell whether someone is *imagining* moving their left or right hand, using only scalp EEG?
 
-![Mu-band ERD at C3 and C4 for left vs right fist imagery](mu_erd_c3_c4.png)
+![Mu-band ERD at C3 and C4 for left vs right fist imagery](mu_erd_c3_c4-v1.png)
 
 ## Data
 [PhysioNet EEG Motor Movement/Imagery dataset](https://physionet.org/content/eegmmidb/1.0.0/) (public): 64 channels, 160 Hz. Runs 4, 8 and 12, in which subjects imagine opening and closing the left or right fist. Subjects 1 and 2 so far, 45 trials each (23 left, 22 right).
@@ -21,7 +21,8 @@ Can a simple decoder tell whether someone is *imagining* moving their left or ri
 | Subject 2, subject 1's tuned recipe | 8–12 Hz, 0.5–4 s, 2 CSP filters | 89% |
 
 ## Results across 20 subjects
-![Accuracy for all 20 subjects](all_subjects.png) 
+![Accuracy for all 20 subjects](all_subjects-v3.png) 
+
 I ran the same decoder (CSP + LDA, 7-30 Hz, 0.5-2.5s, 4 filters) on subjects 1-20 without changing any settings. The average accuracy was 58.7%, compared with 50% chance. Only 2 of 20 subjects decoded above 70%, while 12 scored under 60%, near chance, which means performance depends heavily on the person, and this simple decoder only works well for a few people.
 
 Subject 1's tuned recipe averaged 56.4% across 20 subjects vs 58.7% for the default (paired t-test, t(19) = -1.11, p = 0.28): tuning on one person gave no reliable improvement across people.

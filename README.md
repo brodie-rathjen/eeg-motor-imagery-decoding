@@ -44,10 +44,10 @@ Subject 1's tuned recipe averaged 56.4% across 20 subjects vs 58.7% for the defa
 To run them yourself, download the `.edf` files from PhysioNet. For the notebook, change the file path in the first code cell; for the script, put the files in a folder called `eegmmidb` next to it. Requires `mne`, `scikit-learn`, `scipy` and `matplotlib`.
 
 ## How this was made
-I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote
-the code for the first notebook (subjects 1 and 2); I chose the experiments,
-made predictions before each tuning round, and interpreted the results.
-I wrote the 20-subject analysis myself, including the decoder function, the loop
-over subjects, the chart, the tuned-recipe test and the paired t-test:
-see `eeg_20_subjects.py`.
-'eeg_20_subjects.py'. By the time this repository is complete, all of the code will be written by me. 
+I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote the
+code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the
+experiments, made predictions before each tuning round, and interpreted the
+results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test.
+By the time this repository is complete, all of the code in it will be
+written by me.

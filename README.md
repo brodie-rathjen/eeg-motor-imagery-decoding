@@ -132,7 +132,7 @@ See [electrode-subsets](electrode-subsets/) for the full analysis.
 - **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
 
 ## Next steps
-- Compare sensorimotor and frontal electrode subsets using run-wise validation.
+- Investigate the relationship between sensorimotor rhythm desynchronization and decoding accuracy across participants.
 - Benchmark on BCI Competition IV dataset 2a.
   
 ## Code

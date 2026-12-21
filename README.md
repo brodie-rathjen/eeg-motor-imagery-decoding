@@ -131,8 +131,34 @@ See [electrode-subsets](electrode-subsets/) for the full analysis.
 - **Frequency choice matters:** a broad 1–40 Hz band fell to chance (50%) because slow waves and eye blinks swamp the mu signal.
 - **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
 
+## Mu-band lateralization and decoding accuracy
+
+I investigated whether participants with stronger lateralized
+mu-band (8–12 Hz) activity achieved higher decoding accuracy
+across all 20 subjects.
+
+| Comparison | Spearman ρ | p-value |
+|---|---:|---:|
+| Sensorimotor decoding accuracy | 0.47 | 0.043 |
+| All-channel decoding accuracy | 0.54 | 0.016 |
+| Sensorimotor accuracy (earlier baseline) | 0.24 | 0.296 |
+
+The results provide preliminary evidence that lateralized
+mu-band activity is associated with decoding performance.
+However, this relationship was sensitive to baseline selection.
+
+Subject 7 exhibited positive lateralization despite an increase
+in average mu-band power relative to baseline. Therefore,
+lateralization does not necessarily indicate desynchronization.
+
+These exploratory findings do not establish causality or
+directly measure signal-to-noise ratio.
+
+See [mu-erd-lateralization](mu-erd-lateralization/) for the
+full analysis.
+
 ## Next steps
-- Investigate the relationship between sensorimotor rhythm desynchronization and decoding accuracy across participants.
+- Investigate the sensitivity of mu-band lateralization to baseline selection.
 - Benchmark on BCI Competition IV dataset 2a.
   
 ## Code
@@ -144,4 +170,4 @@ To run them yourself, download the `.edf` files from PhysioNet. For the notebook
 ## How this was made
 I used two LLM's (large language model), ChatGPT and Claude, to tutor me throughout my research. Claude initially wrote the code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. By the time this repository is complete, all of the code in it will be written by me.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. The electrode subset and mu-band lateralization analyses were implemented with assistance from ChatGPT. By the time this repository is complete, all of the code in it will be written by me.

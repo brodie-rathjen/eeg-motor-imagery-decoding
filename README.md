@@ -84,6 +84,6 @@ I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote the
 code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the
 experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (ica_cleaning.py) was written by me with the help of Claude; I chose the tests and analyzed the results as well.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude; I chose the tests and analyzed the results as well.
 By the time this repository is complete, all of the code in it will be
 written by me.

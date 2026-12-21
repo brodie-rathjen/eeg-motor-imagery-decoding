@@ -63,6 +63,29 @@ Although ICA is unsupervised, fitting it on the entire recording before cross-va
 
 Code: `ica_cleaning.py` · Per-subject results: `ica_cleaning_20_subjects.csv`
 
+## Run-wise cross-validation 
+
+To test whether random trial splitting inflated decoding accuracy,
+I compared three validation methods across the same 20 subjects,
+keeping the CSP–LDA decoder configuration unchanged.
+
+| Validation method | Mean accuracy |
+|---|---:|
+| Random 5-fold CV | 58.7% |
+| Random 3-fold CV | 56.3% |
+| Leave-one-run-out CV | 60.0% |
+
+Contrary to my original hypothesis, holding out entire runs
+did not reduce mean classification accuracy.
+
+Compared with random 3-fold CV, which uses the same number
+of training trials, leave-one-run-out improved mean accuracy
+by 3.69 percentage points (paired t(19) = 2.30, p = 0.033,
+uncorrected).
+
+These exploratory results do not establish generalization across
+sessions or eliminate possible physiological confounds.
+
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
 - **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.

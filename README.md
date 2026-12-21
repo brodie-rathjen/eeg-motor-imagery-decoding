@@ -203,6 +203,60 @@ been established.
 
 See [pre-cue-decoding](pre-cue-decoding/).
 
+## Potential visual confounds
+
+To investigate whether visual cue processing contributes
+to decoding accuracy, I compared sensorimotor, frontal,
+and posterior electrode subsets across all 20 participants.
+
+| Electrode group | Mean accuracy |
+|---|---:|
+| All 64 channels | 60.00% |
+| Sensorimotor | 60.56% |
+| Posterior | 57.11% |
+| Frontal | 52.56% |
+
+Posterior decoding exceeded nominal chance
+(p = 0.0030, one-sample t-test), but sensorimotor
+decoding did not reliably outperform posterior decoding
+(p = 0.324).
+
+Subject 11 achieved 77.78% posterior decoding accuracy
+compared with 44.44% sensorimotor accuracy.
+
+These findings suggest that discriminative EEG information
+varies spatially across participants. Visual processing
+and visuospatial attention remain potential confounds,
+although electrode location alone cannot establish
+physiological signal origin.
+
+See [visual-confounds](visual-confounds/).
+
+## Frequency-specific decoding
+
+I investigated whether mu/alpha-band or beta-band activity
+contributed more strongly to regional decoding performance.
+
+| Frequency band | Sensorimotor | Posterior |
+|---|---:|---:|
+| 7–30 Hz | 60.56% | 57.11% |
+| 8–12 Hz | 60.67% | 56.44% |
+| 13–30 Hz | 57.67% | 54.78% |
+
+Neither region demonstrated a statistically reliable
+advantage for the 8–12 Hz band over the 13–30 Hz band
+(sensorimotor p = 0.107; posterior p = 0.603).
+
+Subject 11 achieved 73.33% posterior alpha-band accuracy
+and 66.67% posterior beta-band accuracy, although
+broadband decoding remained superior at 77.78%.
+
+These exploratory results do not establish that posterior
+decoding is specifically driven by visual alpha activity.
+Unequal frequency bandwidths also limit interpretation.
+
+See [frequency-specific-decoding](frequency-specific-decoding/).
+
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
 - **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.
@@ -210,8 +264,10 @@ See [pre-cue-decoding](pre-cue-decoding/).
 - **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
 
 ## Next steps
-- Investigate potential visual and ocular confounds associated with cue presentation.
-- Benchmark on BCI Competition IV dataset 2a.
+- Investigate the temporal distribution of posterior
+  versus sensorimotor decoding accuracy.
+- Evaluate the robustness of findings using an
+  independent dataset (BCI Competition IV dataset 2a).
   
 ## Code
 - [`eeg_motor_imagery_day1.ipynb`](eeg_motor_imagery_day1.ipynb): subjects 1 and 2, tuning experiments, with all outputs (written with Claude).
@@ -222,5 +278,6 @@ To run them yourself, download the `.edf` files from PhysioNet. For the notebook
 ## How this was made
 I used two LLM's (large language model), ChatGPT and Claude, to tutor me throughout my research. Claude initially wrote the code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. The electrode subset and mu-band lateralization analyses were implemented with assistance from ChatGPT. The mu-band temporal dynamics and pre-cue negative control analyses were implemented with assistance from ChatGPT. By the time this repository is complete, all of the code in it will be written by me.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. The electrode subset and mu-band lateralization analyses were implemented with assistance from ChatGPT. The mu-band temporal dynamics and pre-cue negative control analyses were implemented with assistance from ChatGPT. The visual confound and frequency-specific decoding
+analyses were implemented by me, with coding assistance from Codex. I developed hypotheses and interpreted the experimental findings with scientific guidance. By the time this repository is complete, all of the code in it will be written by me.
 

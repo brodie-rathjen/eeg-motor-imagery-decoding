@@ -1,0 +1,82 @@
+{
+  "means": {
+    "reference_sensorimotor_accuracy": 0.6055555555555555,
+    "reference_sensorimotor_balanced_accuracy": 0.603125,
+    "reference_posterior_accuracy": 0.5711111111111111,
+    "reference_posterior_balanced_accuracy": 0.5724702380952381,
+    "alpha_sensorimotor_accuracy": 0.6066666666666667,
+    "alpha_sensorimotor_balanced_accuracy": 0.6069940476190476,
+    "alpha_posterior_accuracy": 0.5644444444444444,
+    "alpha_posterior_balanced_accuracy": 0.5639880952380953,
+    "beta_sensorimotor_accuracy": 0.5766666666666668,
+    "beta_sensorimotor_balanced_accuracy": 0.5730654761904763,
+    "beta_posterior_accuracy": 0.5477777777777777,
+    "beta_posterior_balanced_accuracy": 0.5492559523809525
+  },
+  "primary": {
+    "n_subjects": 20,
+    "first": "alpha_posterior",
+    "second": "beta_posterior",
+    "first_mean": 0.5644444444444444,
+    "second_mean": 0.5477777777777777,
+    "mean_difference": 0.016666666666666684,
+    "sd_difference": 0.14089198808552833,
+    "ci95": [
+      -0.04927281350650425,
+      0.08260614683983761
+    ],
+    "paired_t": 0.5290265277877002,
+    "df": 19,
+    "p_two_sided": 0.6029134037484195,
+    "first_higher": 11,
+    "first_lower": 9,
+    "ties": 0
+  },
+  "secondary": {
+    "n_subjects": 20,
+    "first": "alpha_sensorimotor",
+    "second": "beta_sensorimotor",
+    "first_mean": 0.6066666666666667,
+    "second_mean": 0.5766666666666668,
+    "mean_difference": 0.02999999999999999,
+    "sd_difference": 0.07939832219418408,
+    "ci95": [
+      -0.007159558632448607,
+      0.06715955863244859
+    ],
+    "paired_t": 1.6897596188728388,
+    "df": 19,
+    "p_two_sided": 0.10741603498571448,
+    "first_higher": 11,
+    "first_lower": 6,
+    "ties": 3
+  },
+  "subject11": {
+    "subject": 11,
+    "reference_sensorimotor_accuracy": 0.4444444444444445,
+    "reference_sensorimotor_balanced_accuracy": 0.43154761904761907,
+    "reference_sensorimotor_correct": 20,
+    "reference_posterior_accuracy": 0.7777777777777777,
+    "reference_posterior_balanced_accuracy": 0.7857142857142857,
+    "reference_posterior_correct": 35,
+    "alpha_sensorimotor_accuracy": 0.4000000000000001,
+    "alpha_sensorimotor_balanced_accuracy": 0.3958333333333333,
+    "alpha_sensorimotor_correct": 18,
+    "alpha_posterior_accuracy": 0.7333333333333334,
+    "alpha_posterior_balanced_accuracy": 0.7380952380952381,
+    "alpha_posterior_correct": 33,
+    "beta_sensorimotor_accuracy": 0.4000000000000001,
+    "beta_sensorimotor_balanced_accuracy": 0.4047619047619047,
+    "beta_sensorimotor_correct": 18,
+    "beta_posterior_accuracy": 0.6666666666666666,
+    "beta_posterior_balanced_accuracy": 0.6726190476190476,
+    "beta_posterior_correct": 30
+  },
+  "versions": {
+    "python": "3.13.5",
+    "mne": "1.11.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  }
+}

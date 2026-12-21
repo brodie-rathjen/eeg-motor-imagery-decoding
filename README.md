@@ -80,10 +80,6 @@ Code: `ica_cleaning.py` · Per-subject results: `ica_cleaning_20_subjects.csv`
 To run them yourself, download the `.edf` files from PhysioNet. For the notebook, change the file path in the first code cell; for the script, put the files in a folder called `eegmmidb` next to it. Requires `mne`, `scikit-learn`, `scipy` and `matplotlib`.
 
 ## How this was made
-I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote the
-code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the
-experiments, made predictions before each tuning round, and interpreted the
+I used two LLM's (large language model), ChatGPT and Claude, to tutor me throughout my research. Claude initially wrote the code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude; I chose the tests and analyzed the results as well.
-By the time this repository is complete, all of the code in it will be
-written by me.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well. By the time this repository is complete, all of the code in it will be written by me.

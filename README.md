@@ -115,10 +115,9 @@ sessions or eliminate possible physiological confounds.
 - **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
 
 ## Next steps
-- Plot CSP scalp patterns for the best and worst subjects. 
+- Compare sensorimotor and frontal electrode subsets using run-wise validation.
 - Benchmark on BCI Competition IV dataset 2a.
-- Evaluate fold-safe ICA artifact removal using leave-one-run-out validation.
-
+  
 ## Code
 - [`eeg_motor_imagery_day1.ipynb`](eeg_motor_imagery_day1.ipynb): subjects 1 and 2, tuning experiments, with all outputs (written with Claude).
 - [`eeg_20_subjects.py`](eeg_20_subjects.py): 20-subject analysis, tuned-recipe test and paired t-test (written by me).

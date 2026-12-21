@@ -1,6 +1,6 @@
 # Decoding imagined hand movements from EEG
 
-Can a simple decoder tell whether someone is *imagining* moving their left or right hand, using only scalp EEG?
+Can a simple decoder reliably distinguish imagined left and right-hand movements, and what factors influence its performance across individuals?
 
 ![Mu-band ERD at C3 and C4 for left vs right fist imagery](mu_erd_c3_c4-v1.png)
 

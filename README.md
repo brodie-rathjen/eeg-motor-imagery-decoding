@@ -63,6 +63,28 @@ Although ICA is unsupervised, fitting it on the entire recording before cross-va
 
 Code: `ica_cleaning.py` · Per-subject results: `ica_cleaning_20_subjects.csv`
 
+## Fold-safe ICA validation
+
+To address potential preprocessing leakage, ICA was fitted
+exclusively on training recordings using leave-one-run-out
+cross-validation across all 20 subjects.
+
+| Condition | Mean accuracy |
+|---|---:|
+| Original EEG | 60.00% |
+| Ocular-associated component removed | 60.44% |
+| Selected component alone | 52.78% |
+
+Component removal produced no statistically reliable change
+in decoding accuracy (paired t(19) = 0.61, p = 0.551).
+
+One ICA fit failed to converge, and one subject's selected
+components were not automatically flagged as ocular artifacts.
+Excluding these subjects did not materially change the conclusion.
+
+These findings do not rule out physiological artifacts or
+establish that decoding relies exclusively on motor cortical activity.
+
 ## Run-wise cross-validation 
 
 To test whether random trial splitting inflated decoding accuracy,
@@ -106,4 +128,4 @@ To run them yourself, download the `.edf` files from PhysioNet. For the notebook
 ## How this was made
 I used two LLM's (large language model), ChatGPT and Claude, to tutor me throughout my research. Claude initially wrote the code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well. By the time this repository is complete, all of the code in it will be written by me.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. By the time this repository is complete, all of the code in it will be written by me.

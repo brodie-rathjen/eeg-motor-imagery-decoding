@@ -108,6 +108,23 @@ uncorrected).
 These exploratory results do not establish generalization across
 sessions or eliminate possible physiological confounds.
 
+## Electrode subset comparison
+
+Using leave-one-run-out validation, I compared classification
+accuracy across three electrode configurations:
+
+| Electrode group | Mean accuracy |
+|---|---:|
+| All 64 channels | 60.00% |
+| 6 sensorimotor channels | 60.56% |
+| 6 frontal channels | 52.56% |
+
+Sensorimotor electrodes outperformed frontal electrodes
+(p = 0.044, uncorrected), consistent with motor imagery
+physiology, although this does not establish signal origin.
+
+See [electrode-subsets](electrode-subsets/) for the full analysis.
+
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
 - **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.

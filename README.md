@@ -44,7 +44,7 @@ Eye blinks and muscle activity are much larger than the motor signal the decoder
 1. the **blink** component (the one that best matched the forehead electrodes, Fp1/Fp2/Fpz), and
 2. the blink plus the **4 strongest muscle** components.
 
-ICA never sees the left/right labels, so fitting it on all of a subject's trials does not leak the answers into the test folds. Every version was scored with the same recipe as above.
+Although ICA is unsupervised, fitting it on the entire recording before cross-validation allows information from held-out data to influence preprocessing. Future experiments will fit ICA exclusively on training recordings. 
 
 ![Raw vs. cleaned decoding accuracy for 20 subjects](ica_cleaning_20_subjects-v1.png)
 
@@ -72,6 +72,7 @@ Code: `ica_cleaning.py` · Per-subject results: `ica_cleaning_20_subjects.csv`
 ## Next steps
 - Plot CSP scalp patterns for the best and worst subjects. 
 - Benchmark on BCI Competition IV dataset 2a.
+- Evaluate fold-safe ICA artifact removal using leave-one-run-out validation.
 
 ## Code
 - [`eeg_motor_imagery_day1.ipynb`](eeg_motor_imagery_day1.ipynb): subjects 1 and 2, tuning experiments, with all outputs (written with Claude).

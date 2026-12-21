@@ -125,12 +125,6 @@ physiology, although this does not establish signal origin.
 
 See [electrode-subsets](electrode-subsets/) for the full analysis.
 
-## What I learned
-- **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
-- **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.
-- **Frequency choice matters:** a broad 1–40 Hz band fell to chance (50%) because slow waves and eye blinks swamp the mu signal.
-- **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
-
 ## Mu-band lateralization and decoding accuracy
 
 I investigated whether participants with stronger lateralized
@@ -157,8 +151,66 @@ directly measure signal-to-noise ratio.
 See [mu-erd-lateralization](mu-erd-lateralization/) for the
 full analysis.
 
+## Mu-band temporal dynamics
+
+To investigate baseline sensitivity, I measured mu-band
+power at C3 and C4 across all 20 participants using
+independent one-second spectral estimation windows.
+
+![Mu-band power time course](mu-temporal-dynamics/timecourse.png)
+
+| Time relative to cue | Mean power change |
+|---|---:|
+| −2 to −1 s (baseline) | 0.000 dB |
+| −1 to 0 s | −0.323 dB |
+| 0 to 1 s | −0.511 dB |
+| 1 to 2 s | −0.670 dB |
+| 2 to 3 s | −0.625 dB |
+
+Pre-cue mu power decreased in 14 of 20 participants,
+although the group-level reduction was not statistically
+significant (t(19) = −1.976, p = 0.063).
+
+This pattern is consistent with anticipatory readiness,
+but residual activity and spontaneous fluctuations
+cannot be ruled out.
+
+See [mu-temporal-dynamics](mu-temporal-dynamics/).
+
+## Pre-cue decoding negative control
+
+I tested whether the decoder could distinguish the upcoming
+movement class before the imagery cue appeared.
+
+Both conditions used matched two-second windows,
+independent band-pass filtering, CSP–LDA, and
+leave-one-run-out cross-validation.
+
+| Condition | Mean accuracy | p-value vs. 50% |
+|---|---:|---:|
+| Pre-cue (−2 to 0 s) | 48.89% | 0.581 |
+| Post-cue (0.5 to 2.5 s) | 60.33% | 0.004 |
+
+Post-cue accuracy exceeded pre-cue accuracy by
+11.44 percentage points (paired t(19) = 3.295,
+p = 0.0038, uncorrected).
+
+These exploratory results support the interpretation that
+decoding depends on task-related information appearing
+after the cue. However, visual and ocular responses remain
+potential confounds, and motor cortical origin has not
+been established.
+
+See [pre-cue-decoding](pre-cue-decoding/).
+
+## What I learned
+- **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
+- **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.
+- **Frequency choice matters:** a broad 1–40 Hz band fell to chance (50%) because slow waves and eye blinks swamp the mu signal.
+- **Check if a difference is real:** subject 1's tuned recipe looked worse across 20 people (56.4% vs 58.7%), but differences between people swung about ±9 points, so a 2-point gap is noise (p = 0.28). Significance depends on the gap compared with the spread.
+
 ## Next steps
-- Investigate the sensitivity of mu-band lateralization to baseline selection.
+- Investigate potential visual and ocular confounds associated with cue presentation.
 - Benchmark on BCI Competition IV dataset 2a.
   
 ## Code
@@ -170,4 +222,5 @@ To run them yourself, download the `.edf` files from PhysioNet. For the notebook
 ## How this was made
 I used two LLM's (large language model), ChatGPT and Claude, to tutor me throughout my research. Claude initially wrote the code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. The electrode subset and mu-band lateralization analyses were implemented with assistance from ChatGPT. By the time this repository is complete, all of the code in it will be written by me.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (`ica_cleaning.py`) was written by me with the help of Claude and ChatGPT; I chose the tests and analyzed the results as well, along with the `fold_safe_ica.py` analysis. The electrode subset and mu-band lateralization analyses were implemented with assistance from ChatGPT. The mu-band temporal dynamics and pre-cue negative control analyses were implemented with assistance from ChatGPT. By the time this repository is complete, all of the code in it will be written by me.
+

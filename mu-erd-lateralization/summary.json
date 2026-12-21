@@ -1,0 +1,35 @@
+{
+  "versions": {
+    "python": "3.12.16",
+    "mne": "1.11.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "n_subjects": 20,
+  "n_trials": 900,
+  "primary_sensorimotor": {
+    "n": 20,
+    "spearman_rho": 0.46516486373789395,
+    "permutation_p_two_sided": 0.0430956904309569,
+    "n_permutations": 10000,
+    "seed": 2026
+  },
+  "secondary_all_channels": {
+    "n": 20,
+    "spearman_rho": 0.5392181396748469,
+    "permutation_p_two_sided": 0.015598440155984402,
+    "n_permutations": 10000,
+    "seed": 2026
+  },
+  "sensitivity_earlier_baseline_sensorimotor": {
+    "n": 20,
+    "spearman_rho": 0.24394639433811377,
+    "permutation_p_two_sided": 0.29557044295570445,
+    "n_permutations": 10000,
+    "seed": 2026
+  },
+  "mean_lateralization_pp": 4.737028506959183,
+  "number_positive_lateralization": 14,
+  "mean_earlier_lateralization_pp": 2.225395642938285
+}

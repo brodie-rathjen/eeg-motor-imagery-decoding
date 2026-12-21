@@ -33,6 +33,36 @@ Subject 1's tuned recipe averaged 56.4% across 20 subjects vs 58.7% for the defa
 
 For Subject 7, the decoder successfully focused on the motor cortex (C3 and C4), allowing it to capture genuine motor imagery signals reflected by a drop in the mu rhythm. In contrast, the strongest patterns for Subject 6 appeared along the front edge and sides of the scalp—regions heavily affected by eye movements and muscle activity. As a result, the decoder latched onto physiological noise instead of brain signals and performed no better than chance. This comparison is only two subjects, but it suggests one reason the decoder fails for many people---when the motor imagery signal is weak, CSP picks up whatever varies most, often eye and muscle noise. Checking the maps for all 20 subjects would test this.
 
+## Which subjects decode above chance? (permutation test)
+
+For each subject I shuffled the left/right labels 100 times and re-ran the decoder to see how often chance alone matched the real score. **4 of 20 subjects decoded significantly above chance (p < 0.05): S1, S2, S7 and S19.** The other 16 had p between 0.07 and 0.59. With 100 shuffles, p = 0.01 is the lowest possible value, and at p < 0.05 about 1 of 20 subjects would pass by luck alone, so 4 is more than chance would give but the exact count should be read loosely.
+
+## Does artifact cleaning change the results? (ICA)
+
+Eye blinks and muscle activity are much larger than the motor signal the decoder is looking for, and they spread to every electrode. To check whether they were helping or hurting, I used independent component analysis (ICA) to split each subject's EEG into 20 components, then removed:
+
+1. the **blink** component (the one that best matched the forehead electrodes, Fp1/Fp2/Fpz), and
+2. the blink plus the **4 strongest muscle** components.
+
+ICA never sees the left/right labels, so fitting it on all of a subject's trials does not leak the answers into the test folds. Every version was scored with the same recipe as above.
+
+![Raw vs. cleaned decoding accuracy for 20 subjects](ica_cleaning_20_subjects-v1.png)
+
+| | Mean accuracy (n = 20) | Change | Paired t-test |
+|---|---|---|---|
+| Raw | 58.7% | | |
+| Blink removed | 57.4% | −1.3 points | t(19) = −1.13, p = 0.27 |
+| Blink + 4 muscle removed | 57.5% | −1.2 points | t(19) = −1.02, p = 0.32 |
+
+**Cleaning made no reliable difference on average.** Two subjects show what that means:
+
+- **S6 (worst decoder):** 42.7% raw → 46.0% cleaned, still at chance. Artifacts weren't hiding its signal; there isn't a decodable motor signal to begin with.
+- **S7 (best decoder):** 97.3% raw → 99.1% cleaned. Its accuracy is real motor-cortex signal, not eyes or muscle.
+
+**One subject was likely decoding eye movements.** For S17, removing the blink component dropped accuracy from 59.6% to 38.2%. In this task the cue appears on the left or right side of the screen, so eye movements can line up with the answer. Decoding from the eye component *alone* gave 61.3% for S17, compared with 48.2% for S6 and 40.4% for S7. With 45 trials this is suggestive, not proof (S17's raw score was not significant in the permutation test), but it is the kind of confound that can make a BCI look better than it is.
+
+Code: `ica_cleaning.py` · Per-subject results: `ica_cleaning_20_subjects.csv`
+
 ## What I learned
 - **Data leakage:** I chose subject 1's settings using the same trials I scored them on, so part of the jump from 66% to 78% may be luck rather than a better method.
 - **Cross-subject testing:** an untuned decoder already scored 88% on subject 2, so one high score says more about the person than the method. A pipeline has to be tested, unchanged, across many subjects.
@@ -54,6 +84,6 @@ I used Claude (an AI assistant) as a tutor and coding partner. Claude wrote the
 code in `eeg_motor_imagery_day1.ipynb` (subjects 1 and 2); I chose the
 experiments, made predictions before each tuning round, and interpreted the
 results. I wrote `eeg_20_subjects.py` myself: the decoder function, the loop
-over 20 subjects, the chart, the tuned-recipe test and the paired t-test.
+over 20 subjects, the chart, the tuned-recipe test and the paired t-test. The ICA analysis (ica_cleaning.py) was written by me with the help of Claude; I chose the tests and analyzed the results as well.
 By the time this repository is complete, all of the code in it will be
 written by me.
